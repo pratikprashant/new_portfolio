@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A work-in-progress machine learning project that estimates how likely a customer is to leave, which factors drive that risk, and what could keep them.">
+    <meta name="theme-color" content="#a789d4">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../assets/favicons/browserconfig.xml">
 
     <!--=============== FAVICON ===============-->
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
@@ -12,11 +16,12 @@
     <link rel="manifest" href="../assets/favicons/site.webmanifest">
     <link rel="mask-icon" href="../assets/favicons/safari-pinned-tab.svg" color="#5bbad5">
     <link rel="shortcut icon" href="../assets/favicons/favicon.ico">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="msapplication-config" content="../assets/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#a789d4">
 
-    <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+    <!--=============== CONNECTIONS, ICONS & CSS ===============-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
 
     <title>Customer Churn Prediction | Prashant's Portfolio</title>
@@ -29,10 +34,10 @@
             <a href="../index.html" class="nav__logo">Prashant</a>
 
             <a href="../index.html#work" class="project__back">
-                <i class='bx bx-left-arrow-alt'></i> Back to projects
+                <i class="bx bx-left-arrow-alt"></i> Back to projects
             </a>
 
-            <i class='bx bx-moon change__theme' id="theme-button"></i>
+            <i class="bx bx-moon change__theme" id="theme-button" role="button" tabindex="0" aria-label="Toggle theme"></i>
         </nav>
     </header>
 
@@ -43,9 +48,12 @@
                 <span class="section__subtitle">Machine Learning Project</span>
                 <h1 class="project__title">Customer Churn Prediction</h1>
 
+                <span class="wip-badge"><i class="bx bx-loader-circle"></i> Work in progress</span>
+
                 <p class="project__intro">
                     Describe a customer's plan and billing details and the model estimates how likely
                     they are to leave, which factors drive that risk, and what could keep them.
+                    The live demo isn't ready yet, so this page shows how far it has come.
                 </p>
 
                 <ul class="project__tags">
@@ -58,102 +66,77 @@
             </div>
         </section>
 
-        <!--=============== DEMO ===============-->
+        <!--=============== PROGRESS BOARD ===============-->
         <section class="project-demo">
             <div class="container">
                 <div class="project__demo" id="demo">
+                    <div class="wip">
 
-                    <div class="ch-demo">
-
-                        <!-- LEFT: customer profile -->
-                        <form class="ch-form" id="ch-form" autocomplete="off">
-                            <div class="ch-form__top">
-                                <span class="hcr-label"><i class='bx bx-user'></i> customer profile</span>
-                                <span class="hcr-hint">Adjust and predict</span>
-                            </div>
-
-                            <!-- Presets -->
-                            <div class="chatbot__suggestions ch-presets" id="ch-presets">
-                                <button type="button" data-preset="loyal">Loyal customer</button>
-                                <button type="button" data-preset="risky">At-risk customer</button>
-                            </div>
-
-                            <!-- NOTE: these fields follow the common Telco churn dataset.
-                                 Rename / add / remove to match your model's features. -->
-                            <div class="ch-field">
-                                <label for="ch-tenure" class="ch-field__label">
-                                    Tenure <output id="ch-tenure-out" class="ch-field__value">12 months</output>
-                                </label>
-                                <input type="range" id="ch-tenure" name="tenure" min="0" max="72" step="1" value="12"
-                                    class="ch-range">
-                            </div>
-
-                            <div class="ch-field">
-                                <label for="ch-monthly" class="ch-field__label">
-                                    Monthly charges <output id="ch-monthly-out" class="ch-field__value">$70</output>
-                                </label>
-                                <input type="range" id="ch-monthly" name="monthly_charges" min="20" max="120" step="1"
-                                    value="70" class="ch-range">
-                            </div>
-
-                            <div class="ch-field">
-                                <label for="ch-contract" class="ch-field__label">Contract</label>
-                                <select id="ch-contract" name="contract" class="ch-select">
-                                    <option value="Month-to-month">Month-to-month</option>
-                                    <option value="One year">One year</option>
-                                    <option value="Two year">Two year</option>
-                                </select>
-                            </div>
-
-                            <div class="ch-field">
-                                <label for="ch-internet" class="ch-field__label">Internet service</label>
-                                <select id="ch-internet" name="internet_service" class="ch-select">
-                                    <option value="DSL">DSL</option>
-                                    <option value="Fiber optic">Fiber optic</option>
-                                    <option value="No">None</option>
-                                </select>
-                            </div>
-
-                            <div class="ch-field">
-                                <label for="ch-payment" class="ch-field__label">Payment method</label>
-                                <select id="ch-payment" name="payment_method" class="ch-select">
-                                    <option value="Electronic check">Electronic check</option>
-                                    <option value="Mailed check">Mailed check</option>
-                                    <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
-                                    <option value="Credit card (automatic)">Credit card (automatic)</option>
-                                </select>
-                            </div>
-
-                            <div class="ch-row">
-                                <div class="ch-field">
-                                    <label for="ch-support" class="ch-field__label">Tech support</label>
-                                    <select id="ch-support" name="tech_support" class="ch-select">
-                                        <option value="No">No</option>
-                                        <option value="Yes">Yes</option>
-                                    </select>
+                        <!-- Overall progress + roadmap -->
+                        <div class="wip-main">
+                            <div class="wip-progress">
+                                <div class="wip-progress__top">
+                                    <span class="hcr-label"><i class="bx bx-trending-up"></i> overall progress</span>
+                                    <strong class="wip-progress__pct">35%</strong>
                                 </div>
-
-                                <div class="ch-field">
-                                    <label for="ch-paperless" class="ch-field__label">Paperless billing</label>
-                                    <select id="ch-paperless" name="paperless_billing" class="ch-select">
-                                        <option value="Yes">Yes</option>
-                                        <option value="No">No</option>
-                                    </select>
+                                <!-- To update progress, change the width below, the 35% above and aria-valuenow -->
+                                <div class="wip-progress__track" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
+                                    <div class="wip-progress__fill" style="width: 35%"></div>
                                 </div>
+                                <span class="hcr-hint">Last updated: [Month Year]</span>
                             </div>
 
-                            <div class="hcr-buttons">
-                                <button id="ch-reset" type="reset" class="button button--ghost">
-                                    <i class='bx bx-reset'></i> Reset
-                                </button>
-                                <button id="ch-predict" type="submit" class="button">
-                                    <i class='bx bx-line-chart'></i> Predict
-                                </button>
-                            </div>
-                        </form>
+                            <!-- Step status classes: is-done, is-active, is-planned -->
+                            <ol class="wip-steps">
+                                <li class="wip-step is-done">
+                                    <span class="wip-step__icon"><i class="bx bx-check"></i></span>
+                                    <div>
+                                        <h3 class="wip-step__title">Define the problem</h3>
+                                        <p class="wip-step__text">Decide what counts as a customer leaving and which details the model should look at.</p>
+                                    </div>
+                                    <span class="wip-step__status">Done</span>
+                                </li>
 
-                        <!-- RIGHT: model output -->
-                        <div class="hcr-output ch-output">
+                                <li class="wip-step is-active">
+                                    <span class="wip-step__icon"><i class="bx bx-data"></i></span>
+                                    <div>
+                                        <h3 class="wip-step__title">Prepare the data</h3>
+                                        <p class="wip-step__text">Cleaning customer records and turning plan and billing details into features.</p>
+                                    </div>
+                                    <span class="wip-step__status">In progress</span>
+                                </li>
+
+                                <li class="wip-step is-planned">
+                                    <span class="wip-step__icon"><i class="bx bx-brain"></i></span>
+                                    <div>
+                                        <h3 class="wip-step__title">Build and test the model</h3>
+                                        <p class="wip-step__text">Train models, handle the imbalance between leavers and stayers, and keep the one that holds up on unseen data.</p>
+                                    </div>
+                                    <span class="wip-step__status">Planned</span>
+                                </li>
+
+                                <li class="wip-step is-planned">
+                                    <span class="wip-step__icon"><i class="bx bx-search-alt"></i></span>
+                                    <div>
+                                        <h3 class="wip-step__title">Explain the predictions</h3>
+                                        <p class="wip-step__text">Show which factors push a customer's risk up or down, and suggest ways to keep them.</p>
+                                    </div>
+                                    <span class="wip-step__status">Planned</span>
+                                </li>
+
+                                <li class="wip-step is-planned">
+                                    <span class="wip-step__icon"><i class="bx bx-rocket"></i></span>
+                                    <div>
+                                        <h3 class="wip-step__title">Launch the live demo</h3>
+                                        <p class="wip-step__text">Connect the model to this page so visitors can try it.</p>
+                                    </div>
+                                    <span class="wip-step__status">Planned</span>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <!-- Locked demo preview -->
+                        <div class="hcr-output wip-preview">
                             <div class="terminal__dots">
                                 <span></span><span></span><span></span>
                             </div>
@@ -161,47 +144,37 @@
                             <p class="hcr-cmd"><span>prashant@linux:~$</span> model.predict(customer)</p>
 
                             <div class="hcr-output__result">
-                                <div class="hcr-output__char ch-output__icon" id="ch-icon">
-                                    <i class='bx bx-user'></i>
+                                <div class="hcr-output__char wip-preview__icon">
+                                    <i class="bx bx-lock-alt"></i>
                                 </div>
 
                                 <div class="hcr-output__meta">
-                                    <span class="hcr-output__label">Prediction</span>
-                                    <strong class="hcr-output__conf" id="ch-verdict">--</strong>
-                                    <p class="hcr-output__status" id="ch-status">Set the details and press Predict.</p>
+                                    <span class="hcr-output__label">Demo status</span>
+                                    <strong class="hcr-output__conf">Coming soon</strong>
+                                    <p class="hcr-output__status">Not available yet. Check back after the next update.</p>
                                 </div>
+                            </div>
+
+                            <div class="wip-fake">
+                                <input type="text" placeholder="Customer details (available soon)" disabled aria-label="Customer details, available soon">
+                                <button type="button" class="button" disabled>Predict</button>
                             </div>
 
                             <div class="hcr-output__top">
-                                <span class="hcr-output__label">Churn probability</span>
-                                <div class="ch-meter">
-                                    <div class="ch-meter__track">
-                                        <div class="ch-meter__fill" id="ch-meter-fill"></div>
-                                    </div>
-                                    <span class="ch-meter__pct" id="ch-meter-pct">--</span>
-                                </div>
-                                <div class="ch-meter__scale">
-                                    <span>Stays</span><span>At risk</span><span>Leaves</span>
-                                </div>
+                                <span class="hcr-output__label">What the demo will show</span>
+                                <ul class="wip-plan">
+                                    <li><i class="bx bx-user-x"></i> The chance that the customer leaves</li>
+                                    <li><i class="bx bx-bar-chart-alt-2"></i> Which factors raise or lower that risk</li>
+                                    <li><i class="bx bx-bulb"></i> Suggested ways to keep the customer</li>
+                                </ul>
                             </div>
 
-                            <div class="hcr-output__top" id="ch-factors-wrap" hidden>
-                                <span class="hcr-output__label">What drives this</span>
-                                <div id="ch-factors" class="ch-factors"></div>
-                                <div class="ch-legend">
-                                    <span><i class="ch-legend__dot ch-bad"></i> raises churn risk</span>
-                                    <span><i class="ch-legend__dot ch-ok"></i> lowers it</span>
-                                </div>
-                            </div>
-
-                            <div class="hcr-output__top" id="ch-tips-wrap" hidden>
-                                <span class="hcr-output__label">Suggested retention actions</span>
-                                <ul class="ch-tips" id="ch-tips"></ul>
-                            </div>
+                            <p class="eq-disclaimer">
+                                Educational project. A prediction is an estimate, not a certainty about any real customer.
+                            </p>
                         </div>
 
                     </div>
-
                 </div>
             </div>
         </section>
@@ -211,28 +184,28 @@
             <div class="project__info container">
 
                 <div class="project__card">
-                    <i class='bx bx-data project__card-icon'></i>
-                    <h3 class="project__card-title">Dataset</h3>
-                    <p class="project__card-text">Write your dataset source, number of customers and the churn / no-churn split.</p>
+                    <i class="bx bx-target-lock project__card-icon"></i>
+                    <h3 class="project__card-title">Goal</h3>
+                    <p class="project__card-text">Estimate how likely a customer is to leave, which factors drive that risk, and what could keep them.</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bx-brain project__card-icon'></i>
-                    <h3 class="project__card-title">Model</h3>
-                    <p class="project__card-text">Write which model you used and how you handled class imbalance.</p>
+                    <i class="bx bx-data project__card-icon"></i>
+                    <h3 class="project__card-title">Data</h3>
+                    <p class="project__card-text">[Dataset source, number of customers and the churn / no-churn split.]</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bx-bar-chart-alt-2 project__card-icon'></i>
-                    <h3 class="project__card-title">Accuracy</h3>
-                    <p class="project__card-text">Write your test accuracy, precision, recall and ROC-AUC here.</p>
+                    <i class="bx bx-brain project__card-icon"></i>
+                    <h3 class="project__card-title">Approach</h3>
+                    <p class="project__card-text">[Models you plan to try and how you will handle class imbalance.]</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bxl-github project__card-icon'></i>
-                    <h3 class="project__card-title">Source Code</h3>
-                    <a href="https://github.com/pratikprashant" target="_blank" class="project__card-link">
-                        View on GitHub <i class='bx bx-right-arrow'></i>
+                    <i class="bx bxl-github project__card-icon"></i>
+                    <h3 class="project__card-title">Follow Along</h3>
+                    <a href="https://github.com/pratikprashant" target="_blank" rel="noopener noreferrer" class="project__card-link">
+                        Watch on GitHub <i class="bx bx-right-arrow"></i>
                     </a>
                 </div>
 
@@ -245,7 +218,6 @@
     </footer>
 
     <script src="../assets/js/project.js"></script>
-    <script src="../assets/js/churn-prediction.js"></script>
 </body>
 
 </html>

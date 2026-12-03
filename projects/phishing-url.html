@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Paste a link and get a phishing verdict from a machine learning model, in-browser URL format checks and live domain checks. The site itself is never opened.">
+    <meta name="theme-color" content="#a789d4">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../assets/favicons/browserconfig.xml">
 
     <!--=============== FAVICON ===============-->
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
@@ -12,11 +16,12 @@
     <link rel="manifest" href="../assets/favicons/site.webmanifest">
     <link rel="mask-icon" href="../assets/favicons/safari-pinned-tab.svg" color="#5bbad5">
     <link rel="shortcut icon" href="../assets/favicons/favicon.ico">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="msapplication-config" content="../assets/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#a789d4">
 
-    <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+    <!--=============== CONNECTIONS, ICONS & CSS ===============-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
 
     <title>Phishing URL Detection | Prashant's Portfolio</title>
@@ -29,10 +34,10 @@
             <a href="../index.html" class="nav__logo">Prashant</a>
 
             <a href="../index.html#work" class="project__back">
-                <i class='bx bx-left-arrow-alt'></i> Back to projects
+                <i class="bx bx-left-arrow-alt"></i> Back to projects
             </a>
 
-            <i class='bx bx-moon change__theme' id="theme-button"></i>
+            <i class="bx bx-moon change__theme" id="theme-button" role="button" tabindex="0" aria-label="Toggle theme"></i>
         </nav>
     </header>
 
@@ -49,13 +54,13 @@
                 </p>
 
                 <ul class="project__tags">
-    <li>Python</li>
-    <li>Scikit-learn</li>
-    <li>Logistic Regression</li>
-    <li>CountVectorizer</li>
-    <li>DNS / RDAP</li>
-    <li>Flask</li>
-</ul>
+                    <li>Python</li>
+                    <li>Scikit-learn</li>
+                    <li>Logistic Regression</li>
+                    <li>CountVectorizer</li>
+                    <li>DNS / RDAP</li>
+                    <li>Flask</li>
+                </ul>
             </div>
         </section>
 
@@ -63,25 +68,23 @@
         <section class="project-demo">
             <div class="container">
                 <div class="project__demo" id="demo">
-
                     <div class="ph-demo">
 
-                        <!-- LEFT: input -->
+                        <!-- Input -->
                         <form class="ph-form" id="ph-form" autocomplete="off" novalidate>
                             <div class="ph-form__top">
-                                <span class="hcr-label"><i class='bx bx-link'></i> enter url</span>
+                                <span class="hcr-label"><i class="bx bx-link"></i> enter url</span>
                                 <span class="hcr-hint">Nothing is opened or visited</span>
                             </div>
 
-                            <input type="text" id="ph-url" class="ph-form__input"
-                                placeholder="https://example.com/login" spellcheck="false" maxlength="2000">
+                            <input type="text" id="ph-url" class="ph-form__input" placeholder="https://example.com/login" spellcheck="false" maxlength="2000" aria-label="URL to analyze">
 
                             <div class="hcr-buttons">
                                 <button id="ph-clear" type="button" class="button button--ghost">
-                                    <i class='bx bx-trash'></i> Clear
+                                    <i class="bx bx-trash"></i> Clear
                                 </button>
                                 <button id="ph-analyze" type="submit" class="button">
-                                    <i class='bx bx-shield-quarter'></i> Analyze
+                                    <i class="bx bx-shield-quarter"></i> Analyze
                                 </button>
                             </div>
 
@@ -92,29 +95,30 @@
                                     <button type="button" data-url="http://secure-login.paypa1-account-verify.example.com/update?id=1">Suspicious</button>
                                     <button type="button" data-url="http://192.168.10.5@bit.ly/confirm-password">Tricky</button>
                                 </div>
-                            </div><div class="ph-help">
-    <span class="hcr-hint">How to read the result</span>
-    <ul>
-        <li>
-            <i class='bx bx-bar-chart-alt-2'></i>
-            <span><b>Phishing score</b>: how much the link's text resembles known phishing links.
-            Under 40% looks safe, 40 to 70% is suspicious, over 70% is likely phishing.</span>
-        </li>
-        <li>
-            <i class='bx bx-search-alt'></i>
-            <span><b>Format checks</b>: quick tests of the link's shape, done in your browser.</span>
-        </li>
-        <li>
-            <i class='bx bx-world'></i>
-            <span><b>Domain checks</b>: whether the name exists and how old it is.
-            The website itself is never opened.</span>
-        </li>
-    </ul>
-</div>
+                            </div>
 
+                            <div class="ph-help">
+                                <span class="hcr-hint">How to read the result</span>
+                                <ul>
+                                    <li>
+                                        <i class="bx bx-bar-chart-alt-2"></i>
+                                        <span><b>Phishing score</b>: how much the link's text resembles known phishing links.
+                                            Under 40% looks safe, 40 to 70% is suspicious, over 70% is likely phishing.</span>
+                                    </li>
+                                    <li>
+                                        <i class="bx bx-search-alt"></i>
+                                        <span><b>Format checks</b>: quick tests of the link's shape, done in your browser.</span>
+                                    </li>
+                                    <li>
+                                        <i class="bx bx-world"></i>
+                                        <span><b>Domain checks</b>: whether the name exists and how old it is.
+                                            The website itself is never opened.</span>
+                                    </li>
+                                </ul>
+                            </div>
                         </form>
 
-                        <!-- RIGHT: results -->
+                        <!-- Results -->
                         <div class="hcr-output ph-output">
                             <div class="terminal__dots">
                                 <span></span><span></span><span></span>
@@ -124,44 +128,45 @@
 
                             <div class="hcr-output__result">
                                 <div class="hcr-output__char ph-output__icon" id="ph-icon">
-                                    <i class='bx bx-shield-quarter'></i>
+                                    <i class="bx bx-shield-quarter"></i>
                                 </div>
 
                                 <div class="hcr-output__meta">
                                     <span class="hcr-output__label">Verdict</span>
                                     <strong class="hcr-output__conf" id="ph-verdict">--</strong>
-                                    <p class="hcr-output__status" id="ph-status">Enter a URL and press Analyze.</p>
+                                    <p class="hcr-output__status" id="ph-status" aria-live="polite">Enter a URL and press Analyze.</p>
                                 </div>
                             </div>
 
                             <div class="hcr-output__top">
-    <span class="hcr-output__label">Phishing score (the model's estimate from the link's text)</span>
-    <div class="ph-meter">
-        <div class="ph-meter__track">
-            <div class="ph-meter__fill" id="ph-meter-fill"></div>
-        </div>
-        <span class="ph-meter__pct" id="ph-meter-pct">--</span>
-    </div>
-    <div class="ph-scale">
-        <span>Looks safe</span><span>Suspicious</span><span>Likely phishing</span>
-    </div>
-</div>
+                                <span class="hcr-output__label">Phishing score (the model's estimate from the link's text)</span>
+                                <div class="ph-meter">
+                                    <div class="ph-meter__track">
+                                        <div class="ph-meter__fill" id="ph-meter-fill"></div>
+                                    </div>
+                                    <span class="ph-meter__pct" id="ph-meter-pct">--</span>
+                                </div>
+                                <div class="ph-scale">
+                                    <span>Looks safe</span><span>Suspicious</span><span>Likely phishing</span>
+                                </div>
+                            </div>
 
                             <div class="hcr-output__top">
-<span class="hcr-output__label" id="ph-format-label">URL format checks</span>                                <ul class="ph-checks" id="ph-format"></ul>
+                                <span class="hcr-output__label" id="ph-format-label">URL format checks</span>
+                                <ul class="ph-checks" id="ph-format"></ul>
                             </div>
 
                             <div class="hcr-output__top">
                                 <span class="hcr-output__label">Domain checks</span>
                                 <ul class="ph-checks" id="ph-domain"></ul>
                             </div>
+
                             <p class="hcr-hint">
-    Educational demo, not a security product. A "safe" result never guarantees a link is safe.
-</p>
+                                Educational demo, not a security product. A "safe" result never guarantees a link is safe.
+                            </p>
                         </div>
 
                     </div>
-
                 </div>
             </div>
         </section>
@@ -171,28 +176,28 @@
             <div class="project__info container">
 
                 <div class="project__card">
-                    <i class='bx bx-data project__card-icon'></i>
+                    <i class="bx bx-data project__card-icon"></i>
                     <h3 class="project__card-title">Dataset</h3>
                     <p class="project__card-text">Write your dataset source, number of URLs and the phishing / legitimate split.</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bx-brain project__card-icon'></i>
+                    <i class="bx bx-brain project__card-icon"></i>
                     <h3 class="project__card-title">Model</h3>
                     <p class="project__card-text">Write which model you used and which URL features it learns from.</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bx-bar-chart-alt-2 project__card-icon'></i>
+                    <i class="bx bx-bar-chart-alt-2 project__card-icon"></i>
                     <h3 class="project__card-title">Accuracy</h3>
                     <p class="project__card-text">Write your test accuracy, precision and recall here.</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bxl-github project__card-icon'></i>
+                    <i class="bx bxl-github project__card-icon"></i>
                     <h3 class="project__card-title">Source Code</h3>
-                    <a href="https://github.com/pratikprashant" target="_blank" class="project__card-link">
-                        View on GitHub <i class='bx bx-right-arrow'></i>
+                    <a href="https://github.com/pratikprashant" target="_blank" rel="noopener noreferrer" class="project__card-link">
+                        View on GitHub <i class="bx bx-right-arrow"></i>
                     </a>
                 </div>
 

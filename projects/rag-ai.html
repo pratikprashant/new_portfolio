@@ -4,6 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A RAG debugging assistant: paste an error, retrieve the closest known errors with TF-IDF, and get a short fix written by an LLM from those records only.">
+    <meta name="theme-color" content="#a789d4">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="msapplication-config" content="../assets/favicons/browserconfig.xml">
 
     <!--=============== FAVICON ===============-->
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
@@ -12,11 +16,12 @@
     <link rel="manifest" href="../assets/favicons/site.webmanifest">
     <link rel="mask-icon" href="../assets/favicons/safari-pinned-tab.svg" color="#5bbad5">
     <link rel="shortcut icon" href="../assets/favicons/favicon.ico">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="msapplication-config" content="../assets/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#a789d4">
 
-    <link href='https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css' rel='stylesheet'>
+    <!--=============== CONNECTIONS, ICONS & CSS ===============-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/styles.css">
 
     <title>RAG Debugging Assistant | Prashant's Portfolio</title>
@@ -29,10 +34,10 @@
             <a href="../index.html" class="nav__logo">Prashant</a>
 
             <a href="../index.html#work" class="project__back">
-                <i class='bx bx-left-arrow-alt'></i> Back to projects
+                <i class="bx bx-left-arrow-alt"></i> Back to projects
             </a>
 
-            <i class='bx bx-moon change__theme' id="theme-button"></i>
+            <i class="bx bx-moon change__theme" id="theme-button" role="button" tabindex="0" aria-label="Toggle theme"></i>
         </nav>
     </header>
 
@@ -63,45 +68,37 @@
         <section class="project-demo">
             <div class="container">
                 <div class="project__demo" id="demo">
-
                     <div class="rag-demo">
 
-                        <!-- LEFT: chat -->
+                        <!-- Chat -->
                         <div class="rag-chat">
                             <div class="rag-chat__top">
-                                <span class="hcr-label"><i class='bx bx-chat'></i> ask the assistant</span>
+                                <span class="hcr-label"><i class="bx bx-chat"></i> ask the assistant</span>
                                 <button type="button" id="rag-clear" class="rag-chat__clear">
-                                    <i class='bx bx-trash'></i> Clear
+                                    <i class="bx bx-trash"></i> Clear
                                 </button>
                             </div>
 
-                            <div class="rag-chat__messages" id="rag-messages">
-                                <div class="bot-message">Hi! Paste an error message or ask a debugging question. I cover
-                                    backend API, machine learning and data engineering errors.</div>
+                            <div class="rag-chat__messages" id="rag-messages" role="log" aria-live="polite">
+                                <div class="bot-message">Hi! Paste an error message or ask a debugging question. I cover backend API, machine learning and data engineering errors.</div>
                             </div>
 
                             <div class="chatbot__suggestions" id="rag-suggestions">
-                                <button type="button"
-                                    data-q="KeyError: 'user_id' not found in request payload">KeyError</button>
-                                <button type="button"
-                                    data-q="ValueError: Input contains NaN, infinity or a value too large for dtype('float64')">NaN
-                                    error</button>
-                                <button type="button"
-                                    data-q="RuntimeError: mat1 and mat2 shapes cannot be multiplied (64x10) and (20x5)">Shape
-                                    mismatch</button>
-                                <button type="button"
-                                    data-q="MemoryError: Unable to allocate 12 GiB for an array with shape">MemoryError</button>
+                                <button type="button" data-q="KeyError: 'user_id' not found in request payload">KeyError</button>
+                                <button type="button" data-q="ValueError: Input contains NaN, infinity or a value too large for dtype('float64')">NaN error</button>
+                                <button type="button" data-q="RuntimeError: mat1 and mat2 shapes cannot be multiplied (64x10) and (20x5)">Shape mismatch</button>
+                                <button type="button" data-q="MemoryError: Unable to allocate 12 GiB for an array with shape">MemoryError</button>
                             </div>
 
                             <form class="rag-chat__input" id="rag-form" autocomplete="off">
-                                <input type="text" id="rag-input" placeholder="Ask a question..." maxlength="500">
+                                <input type="text" id="rag-input" placeholder="Ask a question..." maxlength="500" aria-label="Your question">
                                 <button type="submit" id="rag-send" aria-label="Send question">
-                                    <i class='bx bx-send'></i>
+                                    <i class="bx bx-send"></i>
                                 </button>
                             </form>
                         </div>
 
-                        <!-- RIGHT: retrieval panel -->
+                        <!-- Retrieval panel -->
                         <div class="hcr-output rag-output">
                             <div class="terminal__dots">
                                 <span></span><span></span><span></span>
@@ -110,14 +107,12 @@
                             <p class="hcr-cmd"><span>prashant@linux:~$</span> rag.retrieve(query)</p>
 
                             <div class="rag-steps" id="rag-steps">
-                                <span class="rag-step" data-step="embed"><i class='bx bx-vector'></i> Vectorize</span>
-                                <span class="rag-step" data-step="retrieve"><i class='bx bx-search-alt'></i>
-                                    Retrieve</span>
-                                <span class="rag-step" data-step="generate"><i class='bx bx-bot'></i> Generate</span>
+                                <span class="rag-step" data-step="embed"><i class="bx bx-vector"></i> Vectorize</span>
+                                <span class="rag-step" data-step="retrieve"><i class="bx bx-search-alt"></i> Retrieve</span>
+                                <span class="rag-step" data-step="generate"><i class="bx bx-bot"></i> Generate</span>
                             </div>
 
-                            <p class="hcr-output__status" id="rag-status">Ask something to see the retrieved sources.
-                            </p>
+                            <p class="hcr-output__status" id="rag-status" aria-live="polite">Ask something to see the retrieved sources.</p>
 
                             <div class="hcr-output__top">
                                 <span class="hcr-output__label">Retrieved sources</span>
@@ -126,7 +121,6 @@
                         </div>
 
                     </div>
-
                 </div>
             </div>
         </section>
@@ -136,31 +130,28 @@
             <div class="project__info container">
 
                 <div class="project__card">
-                    <i class='bx bx-data project__card-icon'></i>
+                    <i class="bx bx-data project__card-icon"></i>
                     <h3 class="project__card-title">Knowledge Base</h3>
-                    <p class="project__card-text">500+ generated error logs spanning backend APIs, ML, and data
-                        engineering, paired with exact technical fixes.</p>
+                    <p class="project__card-text">500+ generated error logs spanning backend APIs, ML, and data engineering, paired with exact technical fixes.</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bx-brain project__card-icon'></i>
+                    <i class="bx bx-brain project__card-icon"></i>
                     <h3 class="project__card-title">Architecture</h3>
-                    <p class="project__card-text">TF-IDF retrieval with cosine similarity, paired with llama3.2 via Groq
-                        API for precise answer generation.</p>
+                    <p class="project__card-text">TF-IDF retrieval with cosine similarity, paired with llama3.2 via Groq API for precise answer generation.</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bx-bar-chart-alt-2 project__card-icon'></i>
+                    <i class="bx bx-bar-chart-alt-2 project__card-icon"></i>
                     <h3 class="project__card-title">Pipeline</h3>
-                    <p class="project__card-text">Vectorizes user queries to retrieve the top 3 matching logs, forcing
-                        the LLM to synthesize facts without hallucinating.</p>
+                    <p class="project__card-text">Vectorizes user queries to retrieve the top 3 matching logs, forcing the LLM to synthesize facts without hallucinating.</p>
                 </div>
 
                 <div class="project__card">
-                    <i class='bx bxl-github project__card-icon'></i>
+                    <i class="bx bxl-github project__card-icon"></i>
                     <h3 class="project__card-title">Source Code</h3>
-                    <a href="https://github.com/pratikprashant" target="_blank" class="project__card-link">
-                        View on GitHub <i class='bx bx-right-arrow'></i>
+                    <a href="https://github.com/pratikprashant" target="_blank" rel="noopener noreferrer" class="project__card-link">
+                        View on GitHub <i class="bx bx-right-arrow"></i>
                     </a>
                 </div>
 
