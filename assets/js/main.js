@@ -163,6 +163,57 @@ if (typeof ScrollReveal === "function") {
     return el;
   }
 
+  // Reveal an answer word by word at a natural, uneven typing speed,
+  // with a brief pause after sentence-ending punctuation. The cursor
+  // blinks while typing and is removed when the answer is finished.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function typeAnswer(el, text) {
+    if (reduceMotion || !text) {
+      el.textContent = text;
+      return Promise.resolve();
+    }
+
+    const words = text.split(/\s+/).filter(Boolean);
+    const total = words.length;
+
+    return new Promise((resolve) => {
+      const cursor = document.createElement("span");
+      cursor.className = "bot-message__cursor";
+      cursor.textContent = "|";
+      el.replaceChildren(cursor);
+
+      let i = 0;
+      (function next() {
+        if (i >= total) {
+          cursor.remove();
+          el.textContent = words.join(" ");
+          resolve();
+          return;
+        }
+
+        // Rebuild the visible text so far, keeping the cursor at the end
+        el.textContent = words.slice(0, i + 1).join(" ");
+        el.appendChild(cursor);
+        scrollToBottom();
+
+        const word = words[i];
+        i += 1;
+
+        // Longer words type slightly slower; pauses after sentence ends
+        let delay = 45 + Math.random() * 55 + word.length * 4;
+        if (/[.!?]$/.test(word)) delay += 320;
+        else if (/[,;:]$/.test(word)) delay += 110;
+
+        // Very long answers finish a bit quicker so they don't feel endless
+        if (total > 80) delay *= 0.6;
+        else if (total > 45) delay *= 0.8;
+
+        setTimeout(next, delay);
+      })();
+    });
+  }
+
   async function sendMessage(text) {
     const question = (text ?? input.value).trim();
     if (!question || isSending) return;
@@ -187,8 +238,10 @@ if (typeof ScrollReveal === "function") {
       const data = await response.json();
 
       thinking.classList.remove("bot-message--typing");
-      thinking.textContent =
-        data.answer || data.error || "Hmm, I couldn't find an answer to that.";
+      await typeAnswer(
+        thinking,
+        data.answer || data.error || "Hmm, I couldn't find an answer to that."
+      );
     } catch (error) {
       console.error(error);
       thinking.classList.remove("bot-message--typing");
