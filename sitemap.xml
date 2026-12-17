@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <!-- Main Portfolio Page -->
+    <url>
+        <loc>https://prashantpratik.com.np/</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://prashantpratik.com.np/" />
+    </url>
+
+    <!-- Project Pages -->
+    <url>
+        <loc>https://prashantpratik.com.np/projects/character-recognition.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://prashantpratik.com.np/projects/character-recognition.html" />
+    </url>
+
+    <url>
+        <loc>https://prashantpratik.com.np/projects/rag-ai.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://prashantpratik.com.np/projects/rag-ai.html" />
+    </url>
+
+    <url>
+        <loc>https://prashantpratik.com.np/projects/earthquake-risk.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://prashantpratik.com.np/projects/earthquake-risk.html" />
+    </url>
+
+    <url>
+        <loc>https://prashantpratik.com.np/projects/phishing-url.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://prashantpratik.com.np/projects/phishing-url.html" />
+    </url>
+
+    <url>
+        <loc>https://prashantpratik.com.np/projects/customer-churn.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://prashantpratik.com.np/projects/customer-churn.html" />
+    </url>
+
+    <url>
+        <loc>https://prashantpratik.com.np/projects/nepse.html</loc>
+        <lastmod>2026-12-17</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="en" href="https://prashantpratik.com.np/projects/nepse.html" />
+    </url>
+</urlset>
