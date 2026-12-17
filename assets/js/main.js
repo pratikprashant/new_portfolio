@@ -143,6 +143,8 @@ if (typeof ScrollReveal === "function") {
   if (!chatbot || !toggle || !input || !sendButton || !messages) return;
 
   let isSending = false;
+  // Rolling record of the chat so follow-up questions keep their context
+  let conversationHistory = [];
 
   const scrollToBottom = () => {
     messages.scrollTop = messages.scrollHeight;
@@ -222,6 +224,9 @@ if (typeof ScrollReveal === "function") {
     sendButton.disabled = true;
     suggestions?.classList.add("is-hidden");
 
+    // Add user message to conversation history
+    conversationHistory.push({ role: "user", content: question });
+
     addMessage(question, "user-message");
     input.value = "";
 
@@ -233,7 +238,7 @@ if (typeof ScrollReveal === "function") {
       const response = await fetch(RAG_API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ question, history: conversationHistory }),
       });
       const data = await response.json();
 
@@ -242,6 +247,9 @@ if (typeof ScrollReveal === "function") {
         thinking,
         data.answer || data.error || "Hmm, I couldn't find an answer to that."
       );
+
+      // Update conversation history with the assistant's response
+      conversationHistory.push({ role: "assistant", content: data.answer || data.error || "Hmm, I couldn't find an answer to that." });
     } catch (error) {
       console.error(error);
       thinking.classList.remove("bot-message--typing");
